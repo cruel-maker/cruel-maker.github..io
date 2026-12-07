@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 技能展示</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a1120;
+    --bg2: #111c2e;
+    --ink: #e8eef8;
+    --muted: #93a3bb;
+    --rule: #22314a;
+    --accent: #4b8bbe;
+    --accent2: #ffd43b;
+    --maxw: 1080px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 104px 24px 80px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(600px 320px at 20% 0%, rgba(75, 139, 190, 0.22), transparent 70%),
+      radial-gradient(520px 300px at 82% 15%, rgba(255, 212, 59, 0.10), transparent 70%);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .hero h1 .hl { color: var(--accent2); }
+
+  .hero .lead {
+    max-width: 620px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.12rem);
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 56px;
+    margin-top: 48px;
+  }
+  .stat strong {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--accent);
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  }
+  .stat span { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  /* ---------- Section ---------- */
+  section { padding: 76px 0; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+  .sec-head h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; white-space: nowrap; }
+  .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .sec-sub { color: var(--muted); max-width: 660px; margin-bottom: 42px; }
+
+  /* ---------- Skill cards ---------- */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 26px 26px 24px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .skill-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .skill-no {
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+  .skill-head h3 { font-size: 1.08rem; font-weight: 600; flex: 1; }
+  .level {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--accent2);
+    border: 1px solid rgba(255, 212, 59, 0.35);
+    border-radius: 999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .level.pro {
+    color: var(--accent);
+    border-color: rgba(75, 139, 190, 0.4);
+  }
+
+  .skill-card p { color: var(--muted); font-size: 0.92rem; min-height: 3.4em; }
+
+  .bar {
+    height: 7px;
+    background: #182640;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 18px 0 8px;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  }
+  .bar-meta strong { color: var(--ink); font-weight: 600; }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .tags li {
+    font-size: 0.74rem;
+    color: var(--muted);
+    background: rgba(75, 139, 190, 0.10);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+
+  /* ---------- Code showcase ---------- */
+  .code-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .code-box {
+    background: #0d1728;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #2c3d5a; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .code-bar .file {
+    margin-left: 8px;
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  pre {
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: 0.86rem;
+    line-height: 1.75;
+    tab-size: 4;
+  }
+  .kw  { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .fn  { color: #82aaff; }
+  .num { color: #f78c6c; }
+  .cmt { color: #5c7089; font-style: italic; }
+  .dec { color: #ffcb6b; }
+  .var { color: #e8eef8; }
+
+  .style-notes { list-style: none; display: grid; gap: 18px; }
+  .style-notes li {
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+  .style-notes h4 { font-size: 0.98rem; font-weight: 600; margin-bottom: 4px; }
+  .style-notes p { color: var(--muted); font-size: 0.88rem; }
+  .style-notes code {
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: 0.82em;
+    color: var(--accent2);
+    background: rgba(255, 212, 59, 0.08);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tl-item {
+    position: relative;
+    padding: 28px 22px 4px;
+    border-left: 1px solid var(--rule);
+  }
+  .tl-item:first-child { border-left: none; padding-left: 0; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(75, 139, 190, 0.15);
+  }
+  .tl-item:first-child::before { left: 0; }
+  .tl-item .ver {
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent2);
+  }
+  .tl-item .year { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; }
+  .tl-item p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 36px 24px 44px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  footer .mark {
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    color: var(--accent);
+  }
+
+  @media (max-width: 820px) {
+    .code-layout { grid-template-columns: 1fr; }
+    .stats { gap: 36px; }
+    .tl-item { border-left: none; padding-left: 0; padding-top: 24px; }
+    .tl-item:first-child { padding-top: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar > i { transition: none; }
+    .skill-card { transition: none; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .skill-card, .code-box { border-color: #ccc; background: #fff; }
+    .hero::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="eyebrow">Python · Skills · 2026</span>
+  <h1>Python 技能<span class="hl">展示</span></h1>
+  <p class="lead">从一行脚本到生产级系统 —— 覆盖语言核心、Web 服务、数据处理与人工智能的完整工程能力。</p>
+  <div class="stats">
+    <div class="stat"><strong>6</strong><span>核心能力域</span></div>
+    <div class="stat"><strong>20+</strong><span>常用框架与库</span></div>
+    <div class="stat"><strong>3</strong><span>主攻技术方向</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 能力矩阵 -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>能力矩阵</h2></div>
+      <p class="sec-sub">按实际项目使用频率与深度划分，熟练度以工程实践中的独立完成度为参考。</p>
+
+      <div class="skill-grid">
+
+        <article class="skill-card">
+          <div class="skill-head">
+            <span class="skill-no">01</span>
+            <h3>语言核心</h3>
+            <span class="level">精通</span>
+          </div>
+          <p>深入理解类型系统、异步模型与对象协议，能写出可维护、可测试的 Pythonic 代码。</p>
+          <div class="bar"><i data-value="92"></i></div>
+          <div class="bar-meta"><span>PROFICIENCY</span><strong>92%</strong></div>
+          <ul class="tags"><li>类型注解</li><li>asyncio</li><li>装饰器</li><li>元类</li><li>生成器</li></ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-head">
+            <span class="skill-no">02</span>
+            <h3>Web 后端</h3>
+            <span class="level">精通</span>
+          </div>
+          <p>构建高并发的 API 服务，熟悉依赖注入、ORM、鉴权与 OpenAPI 文档的完整链路。</p>
+          <div class="bar"><i data-value="88"></i></div>
+          <div class="bar-meta"><span>PROFICIENCY</span><strong>88%</strong></div>
+          <ul class="tags"><li>FastAPI</li><li>Django</li><li>Flask</li><li>SQLAlchemy</li><li>GraphQL</li></ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-head">
+            <span class="skill-no">03</span>
+            <h3>数据分析</h3>
+            <span class="level">熟练</span>
+          </div>
+          <p>处理百万级数据集，完成清洗、聚合、可视化与指标建模，输出可复用的分析管线。</p>
+          <div class="bar"><i data-value="86"></i></div>
+          <div class="bar-meta"><span>PROFICIENCY</span><strong>86%</strong></div>
+          <ul class="tags"><li>NumPy</li><li>Pandas</li><li>Polars</li><li>Matplotlib</li><li>Jupyter</li></ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-head">
+            <span class="skill-no">04</span>
+            <h3>机器学习 / AI</h3>
+            <span class="level pro">熟练</span>
+          </div>
+          <p>覆盖传统机器学习与深度学习的建模流程，包括特征工程、训练调参与模型部署。</p>
+          <div class="bar"><i data-value="80"></i></div>
+          <div class="bar-meta"><span>PROFICIENCY</span><strong>80%</strong></div>
+          <ul class="tags"><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li><li>LangChain</li></ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-head">
+            <span class="skill-no">05</span>
+            <h3>自动化 / 爬虫</h3>
+            <span class="level pro">熟练</span>
+          </div>
+          <p>编写稳定的采集与自动化脚本，处理反爬策略、调度重试与数据落库等工程问题。</p>
+          <div class="bar"><i data-value="82"></i></div>
+          <div class="bar-meta"><span>PROFICIENCY</span><strong>82%</strong></div>
+          <ul class="tags"><li>Requests</li><li>Scrapy</li><li>Playwright</li><li>APScheduler</li></ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-head">
+            <span class="skill-no">06</span>
+            <h3>工程化 / 部署</h3>
+            <span class="level pro">熟练</span>
+          </div>
+          <p>建立规范的项目结构与质量门禁，让代码从本地环境平滑交付到生产集群。</p>
+          <div class="bar"><i data-value="78"></i></div>
+          <div class="bar-meta"><span>PROFICIENCY</span><strong>78%</strong></div>
+          <ul class="tags"><li>pytest</li><li>Poetry</li><li>Ruff</li><li>Docker</li><li>GitHub Actions</li></ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 代码风格 -->
+  <section id="code">
+    <div class="wrap">
+      <div class="sec-head"><h2>代码表达</h2></div>
+      <p class="sec-sub">以类型注解、异步并发与上下文管理为基础，让代码在正确性之外更具可读性。</p>
+
+      <div class="code-layout">
+        <div class="code-box">
+          <div class="code-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="file">collector.py</span>
+          </div>
+<pre><span class="kw">import</span> asyncio
+<span class="kw">from</span> dataclasses <span class="kw">import</span> dataclass
+<span class="kw">from</span> typing <span class="kw">import</span> Any
+
+<span class="kw">import</span> httpx
+
+<span class="dec">@dataclass</span>(frozen=<span class="kw">True</span>, slots=<span class="kw">True</span>)
+<span class="kw">class</span> <span class="fn">Record</span>:
+    url: <span class="var">str</span>
+    status: <span class="var">int</span>
+    payload: <span class="var">dict</span>[<span class="var">str</span>, Any]
+
+<span class="kw">async</span> <span class="kw">def</span> <span class="fn">fetch_all</span>(
+    urls: <span class="var">list</span>[<span class="var">str</span>],
+    *,
+    concurrency: <span class="var">int</span> = <span class="num">8</span>,
+) -> <span class="var">list</span>[Record]:
+    <span class="cmt">"""并发抓取并在失败时保留上下文。"""</span>
+    sem = asyncio.Semaphore(concurrency)
+
+    <span class="kw">async def</span> <span class="fn">one</span>(client: httpx.AsyncClient, url: <span class="var">str</span>):
+        <span class="kw">async with</span> sem:
+            resp = <span class="kw">await</span> client.get(url, timeout=<span class="num">10</span>)
+            <span class="kw">return</span> Record(url, resp.status_code, resp.json())
+
+    <span class="kw">async with</span> httpx.AsyncClient() <span class="kw">as</span> client:
+        <span class="kw">return</span> <span class="kw">await</span> asyncio.gather(
+            *(one(client, u) <span class="kw">for</span> u <span class="kw">in</span> urls)
+        )
+</pre>
+        </div>
+
+        <ul class="style-notes">
+          <li>
+            <h4>类型即文档</h4>
+            <p>使用 <code>list[str]</code>、<code>dict[str, Any]</code> 等内置泛型，配合 mypy 在提交前拦截类型错误。</p>
+          </li>
+          <li>
+            <h4>受控并发</h4>
+            <p>以 <code>asyncio.Semaphore</code> 限制并发度，避免瞬间打满下游服务或触发限流。</p>
+          </li>
+          <li>
+            <h4>资源安全</h4>
+            <p>连接池通过 <code>async with</code> 管理，异常路径下也会正确释放句柄。</p>
+          </li>
+          <li>
+            <h4>不可变数据</h4>
+            <p><code>frozen + slots</code> 的 dataclass 让结果对象哈希安全、内存紧凑。</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 版本演进 -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head"><h2>生态演进</h2></div>
+      <p class="sec-sub">持续跟进语言版本变化，把新特性用在真正能降低复杂度的地方。</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="ver">3.6</div>
+          <div class="year">2016</div>
+          <p>f-string 与异步生成器，字符串格式化与异步编程的转折点。</p>
+        </div>
+        <div class="tl-item">
+          <div class="ver">3.8</div>
+          <div class="year">2019</div>
+          <p>海象运算符 <code>:=</code> 与仅位置参数 <code>/</code>，表达更紧凑的 API 契约。</p>
+        </div>
+        <div class="tl-item">
+          <div class="ver">3.10</div>
+          <div class="year">2021</div>
+          <p>结构化模式匹配 <code>match</code>，用声明式分支替代深层条件判断。</p>
+        </div>
+        <div class="tl-item">
+          <div class="ver">3.12</div>
+          <div class="year">2023</div>
+          <p>解释器性能提升、<code>type</code> 语句与更友好的错误提示。</p>
+        </div>
+        <div class="tl-item">
+          <div class="ver">3.13</div>
+          <div class="year">2024</div>
+          <p>实验性无 GIL 构建与改进的交互式解释器，释放并行潜力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">&gt;&gt;&gt; </span>Python 技能展示 · 持续学习，持续构建
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var bars = document.querySelectorAll('.bar > i');
+
+    if (!('IntersectionObserver' in window)) {
+      bars.forEach(function (bar) { bar.style.width = bar.dataset.value + '%'; });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.dataset.value + '%';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    bars.forEach(function (bar) { observer.observe(bar); });
+  })();
+</script>
+
+</body>
+</html>
